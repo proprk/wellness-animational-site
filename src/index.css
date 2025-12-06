@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+body {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    background-color: #2b3530;
+    color: #fff;
+}
+
+/* Join us button animation & style */
+
+.btn-pipeline-wrapper {
+  display: inline-block;
+}
+        
+.btn-pipeline {
+  color: white;
+  border: 0.2px solid #fff;
+  cursor: pointer;
+  position: relative;
+  transition: 400ms ease;
+}
+
+.btn-pipeline::before {
+  position: absolute;
+  width: 0;
+  height: 1px;
+  content: '';
+  background: #fff;
+  top: -2px;
+  left: -2px;
+  transition: 100ms width ease 300ms;
+}
+        
+.btn-pipeline::after {
+  position: absolute;
+  width: 1px;
+  height: 0;
+  content: '';
+  background: #fff;
+  top: -2px;
+  right: -2px;
+  transition: 100ms height ease 200ms;
+}
+
+
+.btn-pipeline-inner::after {
+  position: absolute;
+  width: 0;
+  height: 1px;
+  content: '';
+  background: #fff;
+  bottom: -2px;
+  right: -2px;
+  transition: 100ms width ease 0ms;
+}
+        
+
+.btn-pipeline-inner::before {
+  position: absolute;
+  width: 1px;
+  height: 0;
+  content: '';
+  background: #fff;
+  bottom: -2px;
+  left: -2px;
+  transition: 100ms height ease 100ms;
+}
+
+.btn-pipeline:hover {
+  border-color: transparent
+}
+
+
+.btn-pipeline:hover::before {
+  width: calc(100% + 4px);
+  transition: 100ms width ease 0ms;
+}
+
+
+.btn-pipeline:hover::after {
+  height: calc(100% + 4px);
+  transition: 100ms height ease 100ms;
+}
+
+
+.btn-pipeline:hover .btn-pipeline-inner::after {
+  width: calc(100% + 4px);
+  transition: 100ms width ease 200ms;
+}
+
+
+.btn-pipeline:hover .btn-pipeline-inner::before {
+  height: calc(100% + 4px);
+  transition: 100ms height ease 300ms;
+}
+
+.btn-pipeline-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+
+/* Hero text animation */
+.anim-item {
+  transform: translateY(30px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+
+.start {
+  animation: fadeUp 2s ease-out forwards;
+  animation-delay: calc(0.3s * var(--i));
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+
+/* Loader Page Style */
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #d1ccbf;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+
+.loader-stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.logo-wrap {
+  display: inline-grid;
+  place-items: center;
+  width: min(60%, 480px);
+  max-width: 480px;
+  padding: 8px;
+}
+
+.loader-logo {
+  width: 100%;
+  height: auto;
+  opacity: 0;;
+  transform-origin: center;
+  animation: logo-zoom-fade 1.2s cubic-bezier(.22,.9,.26,1) forwards;
+}
+
+@keyframes logo-zoom-fade {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.loader-fade-out {
+  animation: loaderFadeOut 2s ease forwards;
+}
+
+@keyframes loaderFadeOut {
+  from {
+    opacity: 1;
+    visibility: visible;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.page-loader[style*="display: none"] {
+  display: none !important;
+}
