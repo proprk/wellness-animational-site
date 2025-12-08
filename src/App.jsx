@@ -3,6 +3,10 @@ import './App.css'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import Loader from "./components/Loader.jsx";
+import Introduction from './components/Introduction.jsx'
+import SectionTwo from './components/Wellness.jsx'
+import Footer from './components/Footer.jsx'
+
 
 function App() {
 const [showLoader, setShowLoader] = useState(true);
@@ -19,6 +23,9 @@ useEffect(() => {
       <div style={{ visibility: showLoader ? "hidden" : "visible" }}>
         <Nav/>
         <Hero />
+        <Introduction />
+        <SectionTwo />
+        <Footer/>
       </div>
     </>
   )

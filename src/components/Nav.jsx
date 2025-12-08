@@ -1,4 +1,8 @@
+import {useState} from 'react';
 import { VscMenu } from "react-icons/vsc";
+
+import MegaMenu from './MegaMenu';
+
 
 const menuItems = [
   { label: "Destinations", href: "/destinations" },
@@ -11,6 +15,10 @@ const menuItems = [
 
 
 const Nav = () => {
+
+    const [isMegaMenuOpen, setMegaMenuOpen] = useState(false);
+
+
     return (
         <section className="p-8 z-50 absolute top-0 left-0 w-full">
             <nav className="flex justify-between items-center p-4 bg-transparent h-12">
@@ -33,8 +41,8 @@ const Nav = () => {
                         ))}
                     </ul>
                 </div>
-                <div className="flex justify-center items-center gap-10">
-                    <button className="btn-pipeline relative flex justify-center items-center px-6 py-2 gap-2 text-sm font-light">
+                <div className="flex justify-center items-center gap-10 relative">
+                    <button className="btn-pipeline absolute top-0 right-18 flex justify-center items-center px-6 py-2 gap-2 text-sm font-light">
                         <span className="btn-pipeline-inner"></span>
                         <span className="relative z-10">Join Us</span>
                         <span>
@@ -45,9 +53,15 @@ const Nav = () => {
                         </span>
                     </button>
 
-                    <VscMenu className="text-lg" size={30}/>
+                    <div onClick={()=> setMegaMenuOpen(!isMegaMenuOpen)} className='absolute top-0 right-0 text-4xl font-extralight cursor-pointer hover:text-gray-400 hover:font-bold z-50' aria-label="Toggle menu"> 
+
+                         <VscMenu />
+
+                    </div>
                 </div>
             </nav>
+
+            {isMegaMenuOpen && <MegaMenu onClose={() =>setMegaMenuOpen(false)}/>}
         </section>
     )
 }
